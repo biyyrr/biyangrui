@@ -44,6 +44,50 @@ body::after {
     z-index: 0;
 }
 
+/* ============ 导航栏样式（新增） ============ */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(44, 62, 80, 0.92);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    padding: 12px 24px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.nav-menu {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    list-style: none;
+}
+
+.nav-menu a {
+    color: #f0f3f8;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    padding: 6px 0;
+    transition: all 0.25s ease;
+    letter-spacing: 0.8px;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-menu a:hover {
+    color: #f39c12;
+    border-bottom-color: #f39c12;
+}
+
+/* 为 body 增加顶部内边距，避免被固定导航栏遮挡 */
+body {
+    padding-top: 80px;
+}
+
 /* ============ 简历主体白色盒子 ============ */
 .resume-box {
     width: 880px;
@@ -525,6 +569,30 @@ body::after {
     border-left-color: #3498db;
 }
 
+/* ============ 底部 Footer 样式（新增） ============ */
+.footer {
+    margin-top: 50px;
+    background: #2c3e50;
+    color: #e2e8f0;
+    text-align: center;
+    padding: 24px 20px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    border-radius: 16px 16px 0 0;
+    width: 100%;
+}
+
+.footer a {
+    color: #f39c12;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer a:hover {
+    color: #e67e22;
+    text-decoration: underline;
+}
+
 /* ============ 响应式适配 ============ */
 @media screen and (max-width: 768px) {
     .resume-box {
@@ -536,6 +604,17 @@ body::after {
     .resume-box::before {
         left: 20px;
         right: 20px;
+    }
+
+    body {
+        padding-top: 100px;
+    }
+
+    .nav-menu {
+        gap: 16px;
+    }
+    .nav-menu a {
+        font-size: 13px;
     }
 
     .header h1 {
